@@ -1,15 +1,15 @@
 // import the express application and type definition
 import express, { Express } from "express";
 
-import itemRoutes from "./ap1/v1/routes/itemRoutes";
+
 import loanRoutes from "./ap1/v1/routes/loanRoutes"
-import adminRoutes from "./ap1/v1/routes/adminRoutes";
+
 import errorHandler from "./ap1/v1/middleware/errorHandler";
 import {
     accessLogger,
     errorLogger,
     consoleLogger,
-} from "./ap1/v1/middleware/logger";
+} from "../src/ap1/v1/middleware/logger";
 
 // initialize the express application
 const app: Express = express();
@@ -55,9 +55,9 @@ app.get("/api/v1/health", (req, res) => {
 
 // Route Imports START
 // "/api/v1/items" will prefix all item routes
-app.use("/api/v1/items", itemRoutes);
+
 app.use("/api/v1/loans", loanRoutes);
-app.use("/api/v1/admin", adminRoutes);
+
 
 // Route Imports END
 
