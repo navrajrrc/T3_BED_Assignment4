@@ -14,8 +14,6 @@ router.post("/",
 
 //List all loans
 router.get("/",
-    authenticate,
-    isAuthorized({ hasRole: ["admin", "manager"]} as AuthorizationOptions),
     loanController.getAllLoans);
 
 //Review a specific loan
